@@ -183,6 +183,10 @@ body{-webkit-text-stroke:.35px}
 .score .stars{display:block;font-size:9.5px;letter-spacing:-.5px;margin-top:3px;line-height:1;white-space:nowrap}
 .head{gap:7px!important}
 .score .stars i{color:rgba(0,0,0,.16)}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;border:2.2px solid #1f3f8f;background:#fff;color:#1f3f8f;border-radius:999px;padding:7px 0;font-family:"KyoboHand",sans-serif;font-size:18px;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,#2a4fa8,#1a3678);color:#fff}
+.mapbtn.go{background:#2f9e5b!important}
 </style>
 </head>
 <body>
@@ -190,6 +194,7 @@ body{-webkit-text-stroke:.35px}
   <div><div class="hi">나의 맛집 기록</div><div class="sub" id="count"></div></div>
 </div>
 <div class="bar">
+  <div class="tabs"><button class="on" data-m="seen">다녀온 곳</button><button data-m="want">가고 싶은 곳</button></div>
   <div class="row">
     <div class="sbox"><span>🔍</span><input id="q" type="search" placeholder="가게·지역·메모"></div>
     <select id="sort">
@@ -222,6 +227,24 @@ body{-webkit-text-stroke:.35px}
   </div>
 </div>
 
+<div class="modal" id="wmodal">
+  <div class="sheet">
+    <h2 id="wtitle">가고 싶은 곳 추가</h2>
+    <label>가게 이름</label>
+    <input id="wName" placeholder="예) 해운대 암소갈비집">
+    <label>지역</label>
+    <input id="wRegion" list="regions" placeholder="예) 해운대, 서면, 광안리">
+    <label>어디서 봤어요? (방송, 블로그 등)</label>
+    <input id="wSrc" placeholder="예) 수요미식회, 네이버 블로그">
+    <label>메모 (추천 메뉴, 가격 등)</label>
+    <textarea id="wMemo" rows="3"></textarea>
+    <div class="btns">
+      <button class="btn" id="wCancel">취소</button>
+      <button class="btn pt" id="wSave">저장</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="modal">
   <div class="sheet">
     <h2 id="mtitle">맛집 추가</h2>
@@ -248,7 +271,7 @@ body{-webkit-text-stroke:.35px}
 <script>
 (function(){
   var KEY='matjip-v1',SCALE='matjip-scale';
-  var items=load();
+  var items=load(),wants=loadW(),mode='seen',fromWant=null,wEditId=null,wOpen={};
   var region='전체', editId=null, rating=0;
   var $=function(id){return document.getElementById(id)};
 
@@ -265,6 +288,8 @@ body{-webkit-text-stroke:.35px}
     }catch(e){}
     return d;
   }
+  function loadW(){try{return JSON.parse(localStorage.getItem('matjip-want'))||[]}catch(e){return []}}
+  function persistW(){try{localStorage.setItem('matjip-want',JSON.stringify(wants))}catch(e){alert('저장 공간 오류: 백업을 먼저 받아 주세요.')}}
   function clampR(v){v=parseFloat(v);if(isNaN(v)||v<0)return 0;if(v>5)v=5;return Math.round(v*2)/2}
   function fmt(x){return String(Math.round(x*10)/10)}
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(SCALE,'5')}catch(e){alert('저장 공간 오류: 백업을 먼저 받아 주세요.')}}
@@ -327,7 +352,42 @@ body{-webkit-text-stroke:.35px}
     return h+'</div>';
   }
 
+  function wantHtml(w){
+    var isOpen=!!wOpen[w.id];
+    var h='<div class="card'+(isOpen?' open':'')+'"><div class="head" data-wtog="'+w.id+'">'+
+      '<div class="info"><div class="name"><span class="nm">'+esc(w.name)+'</span><a class="mapbtn" target="_blank" rel="noopener" href="'+mapUrl(w)+'">지도 ↗</a><button class="mapbtn again go" data-wgo="'+w.id+'">✓ 다녀왔어요</button></div>'+
+      '<div class="meta">📍 '+esc(w.region||'지역 미지정')+(w.src?' · 📺 '+esc(w.src):'')+'</div></div>'+
+      '<div class="chev">⌄</div></div>';
+    if(isOpen){
+      h+='<div class="body">'+(w.memo?'<div class="memo">'+esc(w.memo)+'</div>':'')+
+        '<div class="acts"><button class="mini" data-wedit="'+w.id+'">수정</button><button class="mini" data-wdel="'+w.id+'">삭제</button></div></div>';
+    }
+    return h+'</div>';
+  }
+  function renderWant(){
+    var regs={};wants.forEach(function(w){if(w.region)regs[w.region]=1});
+    regs=Object.keys(regs).sort(function(a,b){return a.localeCompare(b,'ko')});
+    if(region!=='전체'&&regs.indexOf(region)<0)region='전체';
+    $('chips').innerHTML=['전체'].concat(regs).map(function(r){
+      return '<div class="chip'+(r===region?' on':'')+'" data-r="'+esc(r)+'">'+esc(r)+'</div>'}).join('');
+    var q=$('q').value.trim().toLowerCase();
+    var arr=wants.filter(function(w){
+      if(region!=='전체'&&w.region!==region)return false;
+      if(!q)return true;
+      return (w.name+' '+w.region+' '+(w.src||'')+' '+(w.memo||'')).toLowerCase().indexOf(q)>=0;
+    }).slice().reverse();
+    $('count').textContent=wants.length?('가고 싶은 곳 '+wants.length+'곳'):'가고 싶은 곳을 저장해 보세요!';
+    if(!arr.length){
+      $('list').innerHTML='<div class="empty"><div class="big">'+(wants.length?'🔍':'🔖')+'</div>'+(wants.length?'조건에 맞는 곳이 없어요.':'아직 없어요.<br>방송·블로그에서 본 맛집을<br>오른쪽 아래 + 버튼으로 저장해 보세요!')+'</div>';
+      return;
+    }
+    $('list').innerHTML=arr.map(wantHtml).join('');
+  }
   function render(){
+    document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===mode)});
+    $('sort').style.display=(mode==='want')?'none':'';
+    $('add').setAttribute('aria-label',mode==='want'?'가고 싶은 곳 추가':'맛집 추가');
+    if(mode==='want'){renderWant();return}
     var regs=regionsList();
     if(region!=='전체'&&regs.indexOf(region)<0)region='전체';
     $('chips').innerHTML=['전체'].concat(regs).map(function(r){
@@ -377,7 +437,7 @@ body{-webkit-text-stroke:.35px}
   }
   function openForm(it,pre){
     editId=it?it.id:null;
-    $('mtitle').textContent=it?'맛집 수정':(pre?'또 방문했어요':'맛집 추가');
+    $('mtitle').textContent=it?'맛집 수정':(pre?(pre.want?'다녀왔어요! 기록하기':'또 방문했어요'):'맛집 추가');
     $('fName').value=it?it.name:(pre?pre.name:'');
     $('fRegion').value=it?(it.region||''):(pre?pre.region:(region!=='전체'?region:''));
     $('fDate').value=it?(it.date||''):today();
@@ -386,9 +446,29 @@ body{-webkit-text-stroke:.35px}
     $('modal').classList.add('show');
     if(!it&&!pre)setTimeout(function(){$('fName').focus()},50);
   }
-  function closeForm(){$('modal').classList.remove('show')}
+  function closeForm(){$('modal').classList.remove('show');fromWant=null}
 
-  $('add').onclick=function(){openForm(null)};
+  $('add').onclick=function(){if(mode==='want')openW(null);else openForm(null)};
+  document.querySelector('.tabs').onclick=function(e){var m=e.target.getAttribute('data-m');if(m&&m!==mode){mode=m;region='전체';$('q').value='';render()}};
+  function openW(w){
+    wEditId=w?w.id:null;
+    $('wtitle').textContent=w?'가고 싶은 곳 수정':'가고 싶은 곳 추가';
+    $('wName').value=w?w.name:'';$('wRegion').value=w?(w.region||''):(region!=='전체'?region:'');
+    $('wSrc').value=w?(w.src||''):'';$('wMemo').value=w?(w.memo||''):'';
+    $('wmodal').classList.add('show');
+    if(!w)setTimeout(function(){$('wName').focus()},50);
+  }
+  function closeW(){$('wmodal').classList.remove('show')}
+  $('wCancel').onclick=closeW;
+  $('wmodal').onclick=function(e){if(e.target===$('wmodal'))closeW()};
+  $('wSave').onclick=function(){
+    var name=$('wName').value.trim();
+    if(!name){alert('가게 이름을 입력해 주세요.');return}
+    var rec={name:name,region:$('wRegion').value.trim(),src:$('wSrc').value.trim(),memo:$('wMemo').value.trim()};
+    if(wEditId){wants=wants.map(function(x){return x.id===wEditId?Object.assign({},x,rec):x})}
+    else{rec.id='w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);wants.push(rec)}
+    persistW();closeW();render();
+  };
   $('cancel').onclick=closeForm;
   $('modal').onclick=function(e){if(e.target===$('modal'))closeForm()};
   $('pick').onclick=function(e){
@@ -404,13 +484,28 @@ body{-webkit-text-stroke:.35px}
   $('save').onclick=function(){
     var name=$('fName').value.trim();
     if(!name){alert('가게 이름을 입력해 주세요.');return}
+    var fw=fromWant;
     var rec={name:name,region:$('fRegion').value.trim(),date:$('fDate').value,rating:rating,memo:$('fMemo').value.trim()};
     if(editId){items=items.map(function(i){return i.id===editId?Object.assign({},i,rec):i})}
     else{rec.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);items.push(rec)}
-    persist();closeForm();render();
+    persist();closeForm();
+    if(fw){wants=wants.filter(function(x){return x.id!==fw});persistW();mode='seen';region='전체'}
+    render();
   };
   $('list').onclick=function(e){
     if(e.target.closest('a'))return;
+    if(mode==='want'){
+      var go=e.target.closest('[data-wgo]');
+      if(go){var w=wants.filter(function(x){return x.id===go.getAttribute('data-wgo')})[0];
+        if(w){openForm(null,{name:w.name,region:w.region,want:1});fromWant=w.id}return}
+      var we=e.target.getAttribute('data-wedit'),wd=e.target.getAttribute('data-wdel');
+      if(we){openW(wants.filter(function(x){return x.id===we})[0]);return}
+      if(wd){var ww=wants.filter(function(x){return x.id===wd})[0];
+        if(ww&&confirm('"'+ww.name+'"을(를) 목록에서 지울까요?')){wants=wants.filter(function(x){return x.id!==wd});persistW();render()}return}
+      var wt=e.target.closest('[data-wtog]');
+      if(wt){var k=wt.getAttribute('data-wtog');wOpen[k]=!wOpen[k];render()}
+      return;
+    }
     var agb=e.target.closest('[data-again]');
     if(agb){
       var gk=agb.getAttribute('data-again');
@@ -438,7 +533,7 @@ body{-webkit-text-stroke:.35px}
   $('sort').onchange=render;
 
   $('exp').onclick=function(){
-    var blob=new Blob([JSON.stringify({scale:5,items:items},null,1)],{type:'application/json'});
+    var blob=new Blob([JSON.stringify({scale:5,items:items,wants:wants},null,1)],{type:'application/json'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download='matjip-backup-'+today()+'.json';document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
@@ -449,7 +544,7 @@ body{-webkit-text-stroke:.35px}
     var r=new FileReader();
     r.onload=function(){
       try{
-        var d=JSON.parse(r.result),mult=1;
+        var d=JSON.parse(r.result),mult=1,src=d;
         if(Array.isArray(d)){mult=1}              // 예전 배열 형식 백업(5점 만점)
         else if(d&&Array.isArray(d.items)&&(d.scale===5||d.scale===10)){mult=(d.scale===10)?0.5:1;d=d.items}
         else throw 0;
@@ -457,6 +552,10 @@ body{-webkit-text-stroke:.35px}
         items=d.filter(function(i){return i&&i.name}).map(function(i){
           return {id:i.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,6)),name:String(i.name),region:i.region||'',date:i.date||'',rating:clampR((+i.rating||0)*mult),memo:i.memo||''}
         });
+        if(src&&Array.isArray(src.wants)){
+          wants=src.wants.filter(function(x){return x&&x.name}).map(function(x){return {id:x.id||('w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),name:String(x.name),region:x.region||'',src:x.src||'',memo:x.memo||''}});
+          persistW();
+        }
         persist();render();
       }catch(e){alert('불러올 수 없는 파일이에요.')}
     };
