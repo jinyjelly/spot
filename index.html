@@ -167,6 +167,11 @@ body{-webkit-text-stroke:.35px}
 .rmax{color:var(--sub);font-size:18px}
 .pick{font-size:34px;margin-top:10px}
 .vs{white-space:nowrap}
+
+/* 별 10개 한 줄 */
+.pick{display:flex;gap:0;font-size:27px;margin-top:10px}
+.pick span{flex:1;text-align:center;padding:2px 0}
+.stars{font-size:12px;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -216,8 +221,8 @@ body{-webkit-text-stroke:.35px}
     <datalist id="regions"></datalist>
     <label>방문 날짜</label>
     <input id="fDate" type="date">
-    <label>별점 (10점 만점 · 숫자로 직접 써도 돼요)</label>
-    <div class="rrow"><button type="button" class="rbtn" id="rMinus">−</button><input id="fRating" type="number" inputmode="decimal" min="0" max="10" step="any" placeholder="0~10"><button type="button" class="rbtn" id="rPlus">＋</button><span class="rmax">/ 10</span></div>
+    <label>별점 (숫자로 쓰거나 별을 눌러 주세요)</label>
+    <div class="rrow"><button type="button" class="rbtn" id="rMinus">−</button><input id="fRating" type="number" inputmode="decimal" min="0" max="10" step="any" placeholder="0~10"><button type="button" class="rbtn" id="rPlus">＋</button></div>
     <div class="pick" id="pick"></div>
     <div class="plabel" id="plabel"></div>
     <label>메모 (메뉴, 가격, 느낌 등)</label>
@@ -253,7 +258,7 @@ body{-webkit-text-stroke:.35px}
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(SCALE,'10')}catch(e){alert('저장 공간 오류: 백업을 먼저 받아 주세요.')}}
   function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-  function stars(n){var s='';for(var i=1;i<=5;i++){if(i<=n)s+='★';else if(i-0.5<=n)s+='<u class="hf">★</u>';else s+='<i>★</i>'}return '<span class="stars">'+s+'</span>'}
+  function stars(n){var s='';for(var i=1;i<=10;i++){if(i<=n)s+='★';else if(i-0.5<=n)s+='<u class="hf">★</u>';else s+='<i>★</i>'}return '<span class="stars">'+s+'</span>'}
   function mapUrl(it){return 'https://map.naver.com/p/search/'+encodeURIComponent((it.region?it.region+' ':'')+it.name)}
   function regionsList(){var m={};items.forEach(function(i){if(i.region)m[i.region]=1});return Object.keys(m).sort(function(a,b){return a.localeCompare(b,'ko')})}
 
@@ -288,7 +293,7 @@ body{-webkit-text-stroke:.35px}
   function groupHtml(g){
     var n=g.visits.length,isOpen=!!open[g.key],latest=g.visits[0];
     var mark=(n>=3?' 💛':'')+(g.rating>=9?' 🏆':'');
-    var score=g.rating?'<div class="score"><b>'+fmt(g.rating)+'</b><small>/10'+(n>1?' 평균':'')+'</small></div>':'<div class="score none"><b>-</b><small>별점 없음</small></div>';
+    var score=g.rating?'<div class="score"><b>'+fmt(g.rating)+'</b><small>'+(n>1?'평균':'점')+'</small></div>':'<div class="score none"><b>-</b><small>별점 없음</small></div>';
     var h='<div class="card'+(isOpen?' open':'')+'"><div class="head" data-tog="'+esc(g.key)+'">'+
       '<div class="info"><div class="name"><span class="nm">'+esc(g.name)+mark+'</span><a class="mapbtn" target="_blank" rel="noopener" href="'+mapUrl(g)+'">지도 ↗</a><button class="mapbtn again" data-again="'+esc(g.key)+'">＋ 또 방문</button></div>'+
       '<div class="meta">📍 '+esc(g.region||'지역 미지정')+' · '+esc(g.date||'날짜 없음')+' · 방문 '+n+'회</div></div>'+
@@ -299,7 +304,7 @@ body{-webkit-text-stroke:.35px}
         if(latest.memo)h+='<div class="memo">'+esc(latest.memo)+'</div>';
       }else{
         g.visits.forEach(function(v){
-          h+='<div class="visit"><div class="vtop"><span>'+esc(v.date||'날짜 없음')+'</span>'+'<span class="vs">'+(v.rating?stars(Math.round(v.rating)/2)+' '+fmt(v.rating)+'점':'별점 없음')+'</span></div>'+
+          h+='<div class="visit"><div class="vtop"><span>'+esc(v.date||'날짜 없음')+'</span>'+'<span class="vs">'+(v.rating?stars(Math.round(v.rating*2)/2)+' '+fmt(v.rating)+'점':'별점 없음')+'</span></div>'+
             (v.memo?'<div class="memo">'+esc(v.memo)+'</div>':'')+
             '<div class="vbtn"><button data-edit="'+v.id+'">수정</button><button data-del="'+v.id+'">삭제</button></div></div>';
         });
@@ -343,13 +348,13 @@ body{-webkit-text-stroke:.35px}
   }
 
   function plabelText(r){
-    if(!r)return '숫자를 쓰거나 별을 눌러 주세요';
+    if(!r)return '숫자를 쓰거나 별을 눌러 주세요 (별 1개 = 1점)';
     var t=r<=3?'아쉬워요 😢':r<=5?'그냥 그래요 😐':r<=7?'괜찮아요 🙂':r<=9?'맛있어요 😋':'인생 맛집! 🤩';
     return fmt(r)+'점 · '+t;
   }
   function drawPick(){
-    var v5=Math.round(rating)/2,h='';
-    for(var i=1;i<=5;i++)h+='<span data-s="'+i+'" class="'+(i<=v5?'on':(i-0.5<=v5?'half':''))+'">★</span>';
+    var v5=Math.round(rating*2)/2,h='';
+    for(var i=1;i<=10;i++)h+='<span data-s="'+i+'" class="'+(i<=v5?'on':(i-0.5<=v5?'half':''))+'">★</span>';
     $('pick').innerHTML=h;
     $('plabel').textContent=plabelText(rating);
   }
@@ -376,9 +381,8 @@ body{-webkit-text-stroke:.35px}
   $('modal').onclick=function(e){if(e.target===$('modal'))closeForm()};
   $('pick').onclick=function(e){
     var t=e.target,s=t.getAttribute('data-s');if(!s)return;
-    s=+s;var r=t.getBoundingClientRect();
-    var v=(e.clientX-r.left<r.width/2)?2*s-1:2*s;
-    setRating(rating===v?0:v,true);
+    s=+s;
+    setRating(rating===s?0:s,true);
   };
   $('fRating').oninput=function(){setRating(this.value,false)};
   $('fRating').onblur=function(){setRating(rating,true)};
