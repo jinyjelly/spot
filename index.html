@@ -7,14 +7,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="맛집기록">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#4f7fd6">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>나의 맛집 기록</title>
 <style>
 @font-face{font-family:"KyoboHand";src:url("kyobohand.woff") format("woff");font-weight:normal;font-style:normal;font-display:swap}
-:root{--bg:#4f7fd6;--card:#fff;--ink:#141c2a;--sub:#64769a;--pt:#2f66d0;--pt2:#cfdffa;--line:#bccde9;--star:#ffb400;--green:#03c75a;--soft:#eaf1fc}
+:root{--bg:#ffffff;--card:#fff;--ink:#141c2a;--sub:#64769a;--pt:#2f66d0;--pt2:#cfdffa;--line:#bccde9;--star:#ffb400;--green:#03c75a;--soft:#eaf1fc}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding-bottom:110px}
 .hero{background:linear-gradient(135deg,#6a9ae6,#2f66d0);color:#fff;padding:calc(24px + env(safe-area-inset-top)) 20px 28px;border-radius:0 0 30px 30px;display:flex;justify-content:space-between;align-items:center}
@@ -147,13 +147,16 @@ label{font-size:15px}.about .ar{font-size:16px}.plabel{font-size:16px}
 body{-webkit-text-stroke:.35px}
 ::placeholder{color:#4b5a78;opacity:1}
 .meta,.sub{color:#4a5568}
-.hero .hi{color:#fff}
-.hero .sub{color:#eaf2ff}
-.empty{color:#fff}
+.hero .hi{color:#12306e}
+.hero .sub{color:#1c2b45}
 .chip.on{background:linear-gradient(135deg,#2a4fa8,#1a3678)!important;color:#fff!important}
+.bar input,.bar select,.chip:not(.on){border:2.2px solid #1f3f8f}
+.card{background:#fff6d2;border:2.2px solid #1f3f8f;box-shadow:0 3px 12px rgba(30,60,130,.18)}
+.mapbtn,.mapbtn.again{background:#5280d4!important;color:#fff!important}
+.score{background:#5280d4!important;color:#fff!important}
+.score.none{background:#53607a!important;color:#fff!important}
+.score .stars i{color:rgba(255,255,255,.35)!important}
 .fab,#add{background:linear-gradient(135deg,#2a4fa8,#1a3678)!important;box-shadow:0 6px 18px rgba(10,25,70,.45)!important;border:2px solid rgba(255,255,255,.85)}
-.foot button{color:#fff!important}
-.infobtn{color:#e6efff!important;border-color:rgba(255,255,255,.6)!important}
 .chip{color:#33405a}.chip.on{color:#fff}
 .chip{color:#4a5568}.chip.on{color:#fff}
 .infobtn{color:#53607a;border-color:#a8bbdc}
@@ -188,7 +191,7 @@ body{-webkit-text-stroke:.35px}
 </div>
 <div class="bar">
   <div class="row">
-    <div class="sbox"><span>🔍</span><input id="q" type="search" placeholder="가게 · 지역 · 메모 검색"></div>
+    <div class="sbox"><span>🔍</span><input id="q" type="search" placeholder="가게·지역·메모"></div>
     <select id="sort">
       <option value="date">🕒 최근순</option>
       <option value="rating">⭐ 별점순</option>
