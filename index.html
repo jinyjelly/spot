@@ -93,12 +93,24 @@ button,input,select,textarea{font-family:inherit}
 .score b{font-size:21px}
 .btn{font-size:15px}
 .memo,.meta{font-family:"Gowun Dodum",-apple-system,sans-serif}
+
+.about{margin:6px 14px 0;background:#fff;border-radius:20px;padding:16px;box-shadow:0 3px 14px rgba(120,70,30,.08)}
+.about h3{margin:0 0 10px;font-size:16px;font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400;color:var(--pt)}
+.about .ar{display:flex;gap:10px;font-size:14px;padding:6px 0;border-top:1px dashed var(--line);line-height:1.5}
+.about .ar:first-of-type{border-top:0}
+.about .ak{flex:none;width:58px;color:var(--sub)}
+.about .av2{flex:1;min-width:0;word-break:break-all}
+.about a{color:var(--pt);text-decoration:underline}
+.about .cp{border:0;background:var(--pt2);color:var(--pt);border-radius:9px;padding:5px 10px;font-size:12px;font-family:"Jua",sans-serif;cursor:pointer;margin-top:6px}
+
+.infowrap{text-align:center;margin:12px 0 4px}
+.infobtn{border:1px solid #eadfd3;background:transparent;border-radius:999px;padding:4px 11px;font-family:"Gowun Dodum",sans-serif;font-size:11px;color:#b3a79c;cursor:pointer}
+.sheet .about{margin:10px 0 0;padding:0;box-shadow:none;background:none}
 </style>
 </head>
 <body>
 <div class="hero">
   <div><div class="hi">나의 맛집 기록</div><div class="sub" id="count"></div></div>
-  <div class="logo">🍚</div>
 </div>
 <div class="bar">
   <div class="row">
@@ -117,7 +129,20 @@ button,input,select,textarea{font-family:inherit}
   <button id="exp">백업 저장</button><button id="imp">백업 불러오기</button>
   <input type="file" id="file" accept=".json,application/json" hidden>
 </div>
+<div class="infowrap"><button class="infobtn" id="infoBtn">ⓘ 앱 정보</button></div>
 <button class="fab" id="add" aria-label="맛집 추가">+</button>
+
+<div class="modal" id="infoModal">
+  <div class="sheet">
+    <h2>ⓘ 앱 정보</h2>
+    <div class="about">
+      <div class="ar"><div class="ak">앱 이름</div><div class="av2">나의 맛집 기록</div></div>
+      <div class="ar"><div class="ak">앱 주소</div><div class="av2"><a href="https://jinyjelly.github.io/spot/" target="_blank" rel="noopener">https://jinyjelly.github.io/spot/</a><br><button class="cp" id="cpUrl">주소 복사</button></div></div>
+      <div class="ar"><div class="ak">저장</div><div class="av2">기록은 이 폰(브라우저)에만 저장돼요. 가끔 "백업 저장"을 눌러 두세요.</div></div>
+    </div>
+    <div class="btns"><button class="btn pt" id="infoClose">닫기</button></div>
+  </div>
+</div>
 
 <div class="modal" id="modal">
   <div class="sheet">
@@ -318,6 +343,16 @@ button,input,select,textarea{font-family:inherit}
       }catch(e){alert('불러올 수 없는 파일이에요.')}
     };
     r.readAsText(f);this.value='';
+  };
+
+  $('infoBtn').onclick=function(){$('infoModal').classList.add('show')};
+  $('infoClose').onclick=function(){$('infoModal').classList.remove('show')};
+  $('infoModal').onclick=function(e){if(e.target===$('infoModal'))$('infoModal').classList.remove('show')};
+  $('cpUrl').onclick=function(){
+    var u='https://jinyjelly.github.io/spot/',b=this;
+    function ok(){b.textContent='복사됐어요 ✓';setTimeout(function(){b.textContent='주소 복사'},1500)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt('주소를 복사하세요',u)})}
+    else{prompt('주소를 복사하세요',u)}
   };
 
   render();
