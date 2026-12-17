@@ -7,17 +7,17 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="맛집기록">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#e9f1fc">
+<meta name="theme-color" content="#ff6b6b">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>나의 맛집 기록</title>
 <style>
 @font-face{font-family:"KyoboHand";src:url("kyobohand.woff") format("woff");font-weight:normal;font-style:normal;font-display:swap}
-:root{--bg:#e9f1fc;--card:#fff;--ink:#1f2630;--sub:#6b7688;--pt:#3f72d6;--pt2:#dde8fa;--line:#d6e0f0;--star:#ffb400;--green:#03c75a;--soft:#f2f6fd}
+:root{--bg:#fff6e9;--card:#fff;--ink:#2d2420;--sub:#9a8f86;--pt:#ff5c6c;--pt2:#ffeceb;--line:#f1e7dc;--star:#ffb400;--green:#03c75a;--soft:#fdf6ee}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding-bottom:110px}
-.hero{background:linear-gradient(135deg,#7ba7ee,#3f72d6);color:#fff;padding:calc(24px + env(safe-area-inset-top)) 20px 28px;border-radius:0 0 30px 30px;display:flex;justify-content:space-between;align-items:center}
+.hero{background:linear-gradient(135deg,#ff8e8a,#ff5c6c);color:#fff;padding:calc(24px + env(safe-area-inset-top)) 20px 28px;border-radius:0 0 30px 30px;display:flex;justify-content:space-between;align-items:center}
 .hi{font-size:24px;font-weight:800;letter-spacing:-.5px}
 .sub{font-size:13px;opacity:.92;margin-top:5px}
 .logo{font-size:40px;background:rgba(255,255,255,.22);width:66px;height:66px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}
@@ -25,16 +25,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"A
 .row{display:flex;gap:8px}
 .sbox{position:relative;flex:1;min-width:0}
 .sbox span{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px}
-input,select,textarea{font:inherit;font-size:16px;border:0;border-radius:14px;padding:12px;background:#fff;color:var(--ink);width:100%;box-shadow:0 1px 6px rgba(50,80,140,.10)}
+input,select,textarea{font:inherit;font-size:16px;border:0;border-radius:14px;padding:12px;background:#fff;color:var(--ink);width:100%;box-shadow:0 1px 6px rgba(120,70,30,.08)}
 .sbox input{padding-left:38px}
 .row select{width:auto;flex:none;font-weight:700;color:var(--pt)}
 .chips{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer;box-shadow:0 1px 5px rgba(50,80,140,.10)}
-.chip.on{background:linear-gradient(135deg,#7ba7ee,#3f72d6);color:#fff}
+.chip{flex:none;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer;box-shadow:0 1px 5px rgba(120,70,30,.08)}
+.chip.on{background:linear-gradient(135deg,#ff8e8a,#ff5c6c);color:#fff}
 main{padding:8px 14px}
 .grp{font-size:15px;font-weight:800;color:var(--pt);margin:20px 4px 10px}
-.card{background:var(--card);border-radius:22px;padding:15px;margin-bottom:13px;box-shadow:0 3px 14px rgba(50,80,140,.12)}
+.card{background:var(--card);border-radius:22px;padding:15px;margin-bottom:13px;box-shadow:0 3px 14px rgba(120,70,30,.09)}
 .head{display:flex;align-items:center;gap:12px}
 .av{flex:none;width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800}
 .info{flex:1;min-width:0}
@@ -43,36 +43,36 @@ main{padding:8px 14px}
 .score{flex:none;background:var(--pt2);color:var(--pt);border-radius:15px;padding:7px 11px;text-align:center;font-weight:800;line-height:1.1}
 .score b{font-size:19px}
 .score small{display:block;font-size:10px;font-weight:700;opacity:.75;margin-top:2px}
-.score.none{background:#e3eaf5;color:var(--sub)}
+.score.none{background:#f3eee8;color:var(--sub)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
 .badge{display:inline-block;background:var(--pt2);color:var(--pt);font-weight:700;border-radius:999px;padding:4px 10px;font-size:12px}
 .badge.gold{background:#fff4cc;color:#a87500}
-.badge.gray{background:#e3eaf5;color:var(--sub)}
+.badge.gray{background:#f3eee8;color:var(--sub)}
 .stars{color:var(--star);letter-spacing:1px;white-space:nowrap;font-size:14px}
-.stars i{color:#d5ddeb;font-style:normal}
-.memo{font-size:14px;margin-top:11px;white-space:pre-wrap;word-break:break-all;background:#f2f6fd;border-radius:13px;padding:10px 12px;color:#3b4655;line-height:1.5}
+.stars i{color:#e6dfd6;font-style:normal}
+.memo{font-size:14px;margin-top:11px;white-space:pre-wrap;word-break:break-all;background:#fdf6ee;border-radius:13px;padding:10px 12px;color:#54483f;line-height:1.5}
 .visit{background:var(--soft);border-radius:15px;padding:11px 12px;margin-top:9px}
 .visit .memo{background:none;padding:0;margin-top:6px}
 .vtop{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
 .vbtn{display:flex;gap:6px;margin-top:9px}
-.vbtn button{border:0;background:#e6edf8;border-radius:9px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--sub);cursor:pointer}
+.vbtn button{border:0;background:#f5eee6;border-radius:9px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--sub);cursor:pointer}
 .btns{display:flex;gap:8px;margin-top:13px}
-.btn{border:0;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:700;cursor:pointer;background:#e6edf8;color:#4f5b6b;text-decoration:none;display:inline-block;text-align:center}
+.btn{border:0;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:700;cursor:pointer;background:#f5eee6;color:#6b5f55;text-decoration:none;display:inline-block;text-align:center}
 .btn.map{background:var(--green);color:#fff;flex:1.2}
 .btn.again{background:var(--pt2);color:var(--pt);flex:1}
-.btn.pt{background:linear-gradient(135deg,#7ba7ee,#3f72d6);color:#fff}
+.btn.pt{background:linear-gradient(135deg,#ff8e8a,#ff5c6c);color:#fff}
 .empty{text-align:center;color:var(--sub);padding:70px 10px;line-height:1.8;font-size:15px}
 .empty .big{font-size:60px;margin-bottom:6px}
-.fab{position:fixed;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,#7ba7ee,#3f72d6);color:#fff;font-size:34px;box-shadow:0 8px 20px rgba(63,114,214,.4);cursor:pointer}
+.fab{position:fixed;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff8e8a,#ff5c6c);color:#fff;font-size:34px;box-shadow:0 8px 20px rgba(255,92,108,.4);cursor:pointer}
 .foot{text-align:center;margin:28px 0 10px;font-size:13px}
 .foot button{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:13px;margin:0 8px;cursor:pointer}
-.modal{position:fixed;inset:0;background:rgba(25,35,55,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal{position:fixed;inset:0;background:rgba(45,36,32,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .modal.show{display:flex}
 .sheet{background:#fff;width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto}
 .sheet h2{margin:0 0 6px;font-size:19px;font-weight:800}
 .sheet input,.sheet textarea{background:var(--soft);box-shadow:none}
 label{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:14px 0 6px}
-.pick{display:flex;gap:6px;font-size:40px;line-height:1;color:#d5ddeb;user-select:none}
+.pick{display:flex;gap:6px;font-size:40px;line-height:1;color:#e6dfd6;user-select:none}
 .pick span{cursor:pointer;padding:2px}
 .pick span.on{color:var(--star)}
 .plabel{font-size:14px;font-weight:700;color:var(--pt);margin-top:6px;min-height:20px}
@@ -86,13 +86,13 @@ button,input,select,textarea{font-family:inherit}
 .hero{background:none;color:var(--ink);border-radius:0;padding:calc(20px + env(safe-area-inset-top)) 20px 2px}
 .hi{font-size:22px;color:var(--pt);letter-spacing:-.5px;line-height:1.15}
 .sub{font-size:13px;color:var(--sub);opacity:1;margin-top:6px}
-.logo{background:#dde8fa;width:50px;height:50px;border-radius:50%;font-size:27px}
+.logo{background:#ffeceb;width:50px;height:50px;border-radius:50%;font-size:27px}
 .name{font-size:18px}
 .score b{font-size:21px}
 .btn{font-size:15px}
 .memo,.meta{font-family:"KyoboHand",-apple-system,sans-serif}
 
-.about{margin:6px 14px 0;background:#fff;border-radius:20px;padding:16px;box-shadow:0 3px 14px rgba(50,80,140,.10)}
+.about{margin:6px 14px 0;background:#fff;border-radius:20px;padding:16px;box-shadow:0 3px 14px rgba(120,70,30,.08)}
 .about h3{margin:0 0 10px;font-size:16px;font-family:"KyoboHand","KyoboHand",sans-serif;font-weight:400;color:var(--pt)}
 .about .ar{display:flex;gap:10px;font-size:14px;padding:6px 0;border-top:1px dashed var(--line);line-height:1.5}
 .about .ar:first-of-type{border-top:0}
@@ -102,7 +102,7 @@ button,input,select,textarea{font-family:inherit}
 .about .cp{border:0;background:var(--pt2);color:var(--pt);border-radius:9px;padding:5px 10px;font-size:12px;font-family:"KyoboHand",sans-serif;cursor:pointer;margin-top:6px}
 
 .infowrap{text-align:center;margin:12px 0 4px}
-.infobtn{border:1px solid #cfd9ea;background:transparent;border-radius:999px;padding:4px 11px;font-family:"KyoboHand",sans-serif;font-size:11px;color:#8a96a8;cursor:pointer}
+.infobtn{border:1px solid #eadfd3;background:transparent;border-radius:999px;padding:4px 11px;font-family:"KyoboHand",sans-serif;font-size:11px;color:#b3a79c;cursor:pointer}
 .sheet .about{margin:10px 0 0;padding:0;box-shadow:none;background:none}
 
 /* ---- 접는 카드 ---- */
@@ -112,16 +112,16 @@ button,input,select,textarea{font-family:inherit}
 .mapbtn{display:inline-block;vertical-align:middle;background:var(--pt2);color:var(--pt);border-radius:999px;padding:2px 9px;font-size:11px;font-family:"KyoboHand","KyoboHand",sans-serif;text-decoration:none;margin-left:3px;line-height:1.5}
 .score{padding:5px 9px;border-radius:12px}
 .score b{font-size:18px}
-.chev{flex:none;color:#a7b3c7;font-size:18px;line-height:1;transition:transform .2s}
+.chev{flex:none;color:#cbbfb4;font-size:18px;line-height:1;transition:transform .2s}
 .card.open .chev{transform:rotate(180deg)}
 .body{padding:0 14px 13px}
 .body .memo{margin-top:0}
 .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.mini{border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-family:"KyoboHand","KyoboHand",sans-serif;background:#e6edf8;color:#5f6b7c;cursor:pointer}
+.mini{border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-family:"KyoboHand","KyoboHand",sans-serif;background:#f5eee6;color:#8a7d72;cursor:pointer}
 .mini.pt{background:var(--pt2);color:var(--pt)}
 
 button.mapbtn{border:0;cursor:pointer}
-.mapbtn.again{background:#e6edf8;color:#5f6b7c}
+.mapbtn.again{background:#f5eee6;color:#8a7d72}
 .mapbtn:first-of-type{}
 
 *{font-weight:400!important}
@@ -143,21 +143,21 @@ label{font-size:15px}.about .ar{font-size:16px}.plabel{font-size:16px}
 .foot{font-size:14px}.foot button{font-size:14px}.empty{font-size:17px}
 
 /* 가독성: 글자색 진하게, 얇은 글씨는 살짝 두껍게 */
-:root{--sub:#556070;--pt:#2f62c4;--line:#cfd9ea}
+:root{--sub:#6a5f57;--pt:#e23d54;--line:#eadfd3}
 body{-webkit-text-stroke:.35px}
-::placeholder{color:#7a8596;opacity:1}
-.meta,.sub{color:#556070}
-.chip{color:#556070}.chip.on{color:#fff}
-.infobtn{color:#5f6b7c;border-color:#c3cfe4}
-.foot button{color:#556070}
-.mapbtn.again{color:#556070}
-.mini{color:#445063}
-.about .ak{color:#556070}
-.memo{color:#222b38}
+::placeholder{color:#8b8078;opacity:1}
+.meta,.sub{color:#6a5f57}
+.chip{color:#6a5f57}.chip.on{color:#fff}
+.infobtn{color:#8a7d72;border-color:#d9cbbb}
+.foot button{color:#6a5f57}
+.mapbtn.again{color:#6a5f57}
+.mini{color:#5d524a}
+.about .ak{color:#6a5f57}
+.memo{color:#3a2f29}
 .meta{font-size:16px}.memo{font-size:17px}.chip{font-size:17px}.vtop{font-size:17px}
 .mapbtn{font-size:14px}.mini{font-size:15px}.score small{font-size:13px}.sub{font-size:16px}
 .name{font-size:21px}
-.stars u.hf,.pick span.half{text-decoration:none;background:linear-gradient(90deg,var(--star) 50%,#d5ddeb 50%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
+.stars u.hf,.pick span.half{text-decoration:none;background:linear-gradient(90deg,var(--star) 50%,#e6dfd6 50%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
 .pick span.half{display:inline-block}
 
 /* 10점 만점 입력 */
@@ -168,10 +168,10 @@ body{-webkit-text-stroke:.35px}
 .pick{font-size:34px;margin-top:10px}
 .vs{white-space:nowrap}
 
-/* 별 10개 한 줄 */
-.pick{display:flex;gap:0;font-size:27px;margin-top:10px}
-.pick span{flex:1;text-align:center;padding:2px 0}
-.stars{font-size:12px;letter-spacing:0}
+.score{padding:5px 7px!important;min-width:54px}
+.score .stars{display:block;font-size:9.5px;letter-spacing:-.5px;margin-top:3px;line-height:1;white-space:nowrap}
+.head{gap:7px!important}
+.score .stars i{color:rgba(0,0,0,.16)}
 </style>
 </head>
 <body>
@@ -222,7 +222,7 @@ body{-webkit-text-stroke:.35px}
     <label>방문 날짜</label>
     <input id="fDate" type="date">
     <label>별점 (숫자로 쓰거나 별을 눌러 주세요)</label>
-    <div class="rrow"><button type="button" class="rbtn" id="rMinus">−</button><input id="fRating" type="number" inputmode="decimal" min="0" max="10" step="any" placeholder="0~10"><button type="button" class="rbtn" id="rPlus">＋</button></div>
+    <div class="rrow"><button type="button" class="rbtn" id="rMinus">−</button><input id="fRating" type="number" inputmode="decimal" min="0" max="5" step="any" placeholder="0~5"><button type="button" class="rbtn" id="rPlus">＋</button></div>
     <div class="pick" id="pick"></div>
     <div class="plabel" id="plabel"></div>
     <label>메모 (메뉴, 가격, 느낌 등)</label>
@@ -245,20 +245,21 @@ body{-webkit-text-stroke:.35px}
     var d=[];
     try{d=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){d=[]}
     try{
-      if(localStorage.getItem(SCALE)!=='10'){
-        d=d.map(function(i){return Object.assign({},i,{rating:clampR((+i.rating||0)*2)})});
+      var sc=localStorage.getItem(SCALE);
+      if(sc!=='5'){
+        if(sc==='10')d=d.map(function(i){return Object.assign({},i,{rating:clampR((+i.rating||0)/2)})});   // 10점 버전에서 되돌림
         localStorage.setItem(KEY,JSON.stringify(d));
-        localStorage.setItem(SCALE,'10');
+        localStorage.setItem(SCALE,'5');
       }
     }catch(e){}
     return d;
   }
-  function clampR(v){v=parseFloat(v);if(isNaN(v)||v<0)return 0;if(v>10)v=10;return Math.round(v*10)/10}
+  function clampR(v){v=parseFloat(v);if(isNaN(v)||v<0)return 0;if(v>5)v=5;return Math.round(v*2)/2}
   function fmt(x){return String(Math.round(x*10)/10)}
-  function persist(){try{localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(SCALE,'10')}catch(e){alert('저장 공간 오류: 백업을 먼저 받아 주세요.')}}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(SCALE,'5')}catch(e){alert('저장 공간 오류: 백업을 먼저 받아 주세요.')}}
   function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-  function stars(n){var s='';for(var i=1;i<=10;i++){if(i<=n)s+='★';else if(i-0.5<=n)s+='<u class="hf">★</u>';else s+='<i>★</i>'}return '<span class="stars">'+s+'</span>'}
+  function stars(n){var s='';for(var i=1;i<=5;i++){if(i<=n)s+='★';else if(i-0.5<=n)s+='<u class="hf">★</u>';else s+='<i>★</i>'}return '<span class="stars">'+s+'</span>'}
   function mapUrl(it){return 'https://map.naver.com/p/search/'+encodeURIComponent((it.region?it.region+' ':'')+it.name)}
   function regionsList(){var m={};items.forEach(function(i){if(i.region)m[i.region]=1});return Object.keys(m).sort(function(a,b){return a.localeCompare(b,'ko')})}
 
@@ -292,8 +293,8 @@ body{-webkit-text-stroke:.35px}
 
   function groupHtml(g){
     var n=g.visits.length,isOpen=!!open[g.key],latest=g.visits[0];
-    var mark=(n>=3?' 💛':'')+(g.rating>=9?' 🏆':'');
-    var score=g.rating?'<div class="score"><b>'+fmt(g.rating)+'</b><small>'+(n>1?'평균':'점')+'</small></div>':'<div class="score none"><b>-</b><small>별점 없음</small></div>';
+    var mark=(n>=3?' 💛':'')+(g.rating>=4.5?' 🏆':'');
+    var score=g.rating?'<div class="score"><b>'+fmt(g.rating)+'</b>'+stars(Math.round(g.rating*2)/2)+'</div>':'<div class="score none"><b>-</b><small>별점 없음</small></div>';
     var h='<div class="card'+(isOpen?' open':'')+'"><div class="head" data-tog="'+esc(g.key)+'">'+
       '<div class="info"><div class="name"><span class="nm">'+esc(g.name)+mark+'</span><a class="mapbtn" target="_blank" rel="noopener" href="'+mapUrl(g)+'">지도 ↗</a><button class="mapbtn again" data-again="'+esc(g.key)+'">＋ 또 방문</button></div>'+
       '<div class="meta">📍 '+esc(g.region||'지역 미지정')+' · '+esc(g.date||'날짜 없음')+' · 방문 '+n+'회</div></div>'+
@@ -304,7 +305,7 @@ body{-webkit-text-stroke:.35px}
         if(latest.memo)h+='<div class="memo">'+esc(latest.memo)+'</div>';
       }else{
         g.visits.forEach(function(v){
-          h+='<div class="visit"><div class="vtop"><span>'+esc(v.date||'날짜 없음')+'</span>'+'<span class="vs">'+(v.rating?stars(Math.round(v.rating*2)/2)+' '+fmt(v.rating)+'점':'별점 없음')+'</span></div>'+
+          h+='<div class="visit"><div class="vtop"><span>'+esc(v.date||'날짜 없음')+'</span>'+'<span class="vs">'+(v.rating?stars(v.rating)+' '+fmt(v.rating):'별점 없음')+'</span></div>'+
             (v.memo?'<div class="memo">'+esc(v.memo)+'</div>':'')+
             '<div class="vbtn"><button data-edit="'+v.id+'">수정</button><button data-del="'+v.id+'">삭제</button></div></div>';
         });
@@ -348,13 +349,13 @@ body{-webkit-text-stroke:.35px}
   }
 
   function plabelText(r){
-    if(!r)return '숫자를 쓰거나 별을 눌러 주세요 (별 1개 = 1점)';
-    var t=r<=3?'아쉬워요 😢':r<=5?'그냥 그래요 😐':r<=7?'괜찮아요 🙂':r<=9?'맛있어요 😋':'인생 맛집! 🤩';
-    return fmt(r)+'점 · '+t;
+    if(!r)return '숫자를 쓰거나 별을 눌러 주세요 (반쪽도 돼요)';
+    var t=r<=1.5?'아쉬워요 😢':r<=2.5?'그냥 그래요 😐':r<=3.5?'괜찮아요 🙂':r<=4.5?'맛있어요 😋':'인생 맛집! 🤩';
+    return fmt(r)+' · '+t;
   }
   function drawPick(){
-    var v5=Math.round(rating*2)/2,h='';
-    for(var i=1;i<=10;i++)h+='<span data-s="'+i+'" class="'+(i<=v5?'on':(i-0.5<=v5?'half':''))+'">★</span>';
+    var h='';
+    for(var i=1;i<=5;i++)h+='<span data-s="'+i+'" class="'+(i<=rating?'on':(i-0.5<=rating?'half':''))+'">★</span>';
     $('pick').innerHTML=h;
     $('plabel').textContent=plabelText(rating);
   }
@@ -381,8 +382,9 @@ body{-webkit-text-stroke:.35px}
   $('modal').onclick=function(e){if(e.target===$('modal'))closeForm()};
   $('pick').onclick=function(e){
     var t=e.target,s=t.getAttribute('data-s');if(!s)return;
-    s=+s;
-    setRating(rating===s?0:s,true);
+    s=+s;var r=t.getBoundingClientRect();
+    var v=(e.clientX-r.left<r.width/2)?s-0.5:s;
+    setRating(rating===v?0:v,true);
   };
   $('fRating').oninput=function(){setRating(this.value,false)};
   $('fRating').onblur=function(){setRating(rating,true)};
@@ -425,7 +427,7 @@ body{-webkit-text-stroke:.35px}
   $('sort').onchange=render;
 
   $('exp').onclick=function(){
-    var blob=new Blob([JSON.stringify({scale:10,items:items},null,1)],{type:'application/json'});
+    var blob=new Blob([JSON.stringify({scale:5,items:items},null,1)],{type:'application/json'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download='matjip-backup-'+today()+'.json';document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
@@ -437,8 +439,8 @@ body{-webkit-text-stroke:.35px}
     r.onload=function(){
       try{
         var d=JSON.parse(r.result),mult=1;
-        if(Array.isArray(d)){mult=2}              // 예전 5점 만점 백업
-        else if(d&&d.scale===10&&Array.isArray(d.items)){d=d.items}
+        if(Array.isArray(d)){mult=1}              // 예전 배열 형식 백업(5점 만점)
+        else if(d&&Array.isArray(d.items)&&(d.scale===5||d.scale===10)){mult=(d.scale===10)?0.5:1;d=d.items}
         else throw 0;
         if(!confirm('백업 파일의 '+d.length+'개 기록으로 현재 기록을 바꿀까요?'))return;
         items=d.filter(function(i){return i&&i.name}).map(function(i){
