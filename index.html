@@ -11,11 +11,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
 <title>나의 맛집 기록</title>
 <style>
+@font-face{font-family:"KyoboHand";src:url("kyobohand.woff") format("woff");font-weight:normal;font-style:normal;font-display:swap}
 :root{--bg:#fff6e9;--card:#fff;--ink:#2d2420;--sub:#9a8f86;--pt:#ff5c6c;--pt2:#ffeceb;--line:#f1e7dc;--star:#ffb400;--green:#03c75a;--soft:#fdf6ee}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding-bottom:110px}
@@ -82,9 +80,9 @@ label{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:14px 
 .sheet .btns .btn{flex:1;padding:15px;font-size:16px}
 
 /* ---- 글꼴 + 상단 디자인 ---- */
-body{font-family:"Gowun Dodum",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{font-family:"KyoboHand",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 button,input,select,textarea{font-family:inherit}
-.hi,.name,.score,.badge,.btn,.chip,.grp,.sheet h2,.plabel,.vtop,.av,.vbtn button,.row select,.empty,label{font-family:"Jua","Gowun Dodum",-apple-system,sans-serif;font-weight:400}
+.hi,.name,.score,.badge,.btn,.chip,.grp,.sheet h2,.plabel,.vtop,.av,.vbtn button,.row select,.empty,label{font-family:"KyoboHand","KyoboHand",-apple-system,sans-serif;font-weight:400}
 .hero{background:none;color:var(--ink);border-radius:0;padding:calc(20px + env(safe-area-inset-top)) 20px 2px}
 .hi{font-size:22px;color:var(--pt);letter-spacing:-.5px;line-height:1.15}
 .sub{font-size:13px;color:var(--sub);opacity:1;margin-top:6px}
@@ -92,20 +90,57 @@ button,input,select,textarea{font-family:inherit}
 .name{font-size:18px}
 .score b{font-size:21px}
 .btn{font-size:15px}
-.memo,.meta{font-family:"Gowun Dodum",-apple-system,sans-serif}
+.memo,.meta{font-family:"KyoboHand",-apple-system,sans-serif}
 
 .about{margin:6px 14px 0;background:#fff;border-radius:20px;padding:16px;box-shadow:0 3px 14px rgba(120,70,30,.08)}
-.about h3{margin:0 0 10px;font-size:16px;font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400;color:var(--pt)}
+.about h3{margin:0 0 10px;font-size:16px;font-family:"KyoboHand","KyoboHand",sans-serif;font-weight:400;color:var(--pt)}
 .about .ar{display:flex;gap:10px;font-size:14px;padding:6px 0;border-top:1px dashed var(--line);line-height:1.5}
 .about .ar:first-of-type{border-top:0}
 .about .ak{flex:none;width:58px;color:var(--sub)}
 .about .av2{flex:1;min-width:0;word-break:break-all}
 .about a{color:var(--pt);text-decoration:underline}
-.about .cp{border:0;background:var(--pt2);color:var(--pt);border-radius:9px;padding:5px 10px;font-size:12px;font-family:"Jua",sans-serif;cursor:pointer;margin-top:6px}
+.about .cp{border:0;background:var(--pt2);color:var(--pt);border-radius:9px;padding:5px 10px;font-size:12px;font-family:"KyoboHand",sans-serif;cursor:pointer;margin-top:6px}
 
 .infowrap{text-align:center;margin:12px 0 4px}
-.infobtn{border:1px solid #eadfd3;background:transparent;border-radius:999px;padding:4px 11px;font-family:"Gowun Dodum",sans-serif;font-size:11px;color:#b3a79c;cursor:pointer}
+.infobtn{border:1px solid #eadfd3;background:transparent;border-radius:999px;padding:4px 11px;font-family:"KyoboHand",sans-serif;font-size:11px;color:#b3a79c;cursor:pointer}
 .sheet .about{margin:10px 0 0;padding:0;box-shadow:none;background:none}
+
+/* ---- 접는 카드 ---- */
+.card{padding:0;margin-bottom:10px;border-radius:18px}
+.head{padding:13px 14px;gap:10px;cursor:pointer}
+.name{font-size:17px}
+.mapbtn{display:inline-block;vertical-align:middle;background:var(--pt2);color:var(--pt);border-radius:999px;padding:2px 9px;font-size:11px;font-family:"KyoboHand","KyoboHand",sans-serif;text-decoration:none;margin-left:3px;line-height:1.5}
+.score{padding:5px 9px;border-radius:12px}
+.score b{font-size:18px}
+.chev{flex:none;color:#cbbfb4;font-size:18px;line-height:1;transition:transform .2s}
+.card.open .chev{transform:rotate(180deg)}
+.body{padding:0 14px 13px}
+.body .memo{margin-top:0}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.mini{border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-family:"KyoboHand","KyoboHand",sans-serif;background:#f5eee6;color:#8a7d72;cursor:pointer}
+.mini.pt{background:var(--pt2);color:var(--pt)}
+
+button.mapbtn{border:0;cursor:pointer}
+.mapbtn.again{background:#f5eee6;color:#8a7d72}
+.mapbtn:first-of-type{}
+
+*{font-weight:400!important}
+/* 싱글데이는 글자가 작게 보여서 조금씩 키움 */
+.meta{font-size:14px}.sub{font-size:14px}.chip{font-size:15px}.memo{font-size:15px}.vtop{font-size:15px}
+.mapbtn{font-size:12px}.mini{font-size:13px}.score small{font-size:11px}.infobtn{font-size:12px}
+.hi{font-size:24px}.name{font-size:18px}label{font-size:14px}.about .ar{font-size:15px}
+
+/* 개구 크기 보정 + 이름줄 정리 */
+.name{display:flex;align-items:center;gap:6px;font-size:20px;line-height:1.2}
+.nm{min-width:0;word-break:break-all}
+.mapbtn{flex:none;margin-left:0;padding:2px 9px;font-size:13px;white-space:nowrap}
+.hi{font-size:27px}.sub{font-size:15px}.meta{font-size:15px;margin-top:3px}
+.chip{font-size:16px}.memo{font-size:16px}.vtop{font-size:16px}
+.score b{font-size:21px}.score small{font-size:12px}
+.mini{font-size:14px}.infobtn{font-size:13px}.btn{font-size:16px}
+label{font-size:15px}.about .ar{font-size:16px}.plabel{font-size:16px}
+.row select{font-size:17px}input,textarea{font-size:17px}
+.foot{font-size:14px}.foot button{font-size:14px}.empty{font-size:17px}
 </style>
 </head>
 <body>
@@ -208,33 +243,29 @@ button,input,select,textarea{font-family:inherit}
     return out;
   }
 
-  function hue(str){var h=0;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))%360;return h}
   function groupHtml(g){
-    var n=g.visits.length,isOpen=(n===1)||open[g.key],latest=g.visits[0],h0=hue(g.name);
-    var avStyle='background:hsl('+h0+',75%,92%);color:hsl('+h0+',55%,38%)';
+    var n=g.visits.length,isOpen=!!open[g.key],latest=g.visits[0];
+    var mark=(n>=3?' 💛':'')+(g.rating>=4.5?' 🏆':'');
     var score=g.rating?'<div class="score"><b>'+g.rating.toFixed(1)+'</b><small>★ '+(n>1?'평균':'별점')+'</small></div>':'<div class="score none"><b>-</b><small>별점 없음</small></div>';
-    var tags='<span class="badge">🍽 방문 '+n+'회</span>';
-    if(n>=3)tags+='<span class="badge gold">💛 단골</span>';
-    if(g.rating>=4.5)tags+='<span class="badge gold">🏆 인생맛집</span>';
-    var h='<div class="card"><div class="head"><div class="av" style="'+avStyle+'">'+esc(g.name.charAt(0))+'</div>'+
-      '<div class="info"><div class="name">'+esc(g.name)+'</div>'+
-      '<div class="meta">📍 '+esc(g.region||'지역 미지정')+' · 최근 '+esc(g.date||'날짜 없음')+'</div></div>'+score+'</div>'+
-      '<div class="tags">'+tags+'</div>';
-    if(n===1){
-      if(latest.memo)h+='<div class="memo">'+esc(latest.memo)+'</div>';
-      h+='<div class="vbtn" style="margin-top:10px"><button data-edit="'+latest.id+'">수정</button><button data-del="'+latest.id+'">삭제</button></div>';
-    }else if(!isOpen&&latest.memo)h+='<div class="memo">'+esc(latest.memo)+'</div>';
-    if(isOpen&&n>1){
-      g.visits.forEach(function(v){
-        h+='<div class="visit"><div class="vtop"><span>📅 '+esc(v.date||'날짜 없음')+'</span>'+stars(v.rating)+'</div>'+
-          (v.memo?'<div class="memo">'+esc(v.memo)+'</div>':'')+
-          '<div class="vbtn"><button data-edit="'+v.id+'">수정</button><button data-del="'+v.id+'">삭제</button></div></div>';
-      });
+    var h='<div class="card'+(isOpen?' open':'')+'"><div class="head" data-tog="'+esc(g.key)+'">'+
+      '<div class="info"><div class="name"><span class="nm">'+esc(g.name)+mark+'</span><a class="mapbtn" target="_blank" rel="noopener" href="'+mapUrl(g)+'">지도 ↗</a><button class="mapbtn again" data-again="'+esc(g.key)+'">＋ 또 방문</button></div>'+
+      '<div class="meta">📍 '+esc(g.region||'지역 미지정')+' · '+esc(g.date||'날짜 없음')+' · 방문 '+n+'회</div></div>'+
+      score+'<div class="chev">⌄</div></div>';
+    if(isOpen){
+      h+='<div class="body">';
+      if(n===1){
+        if(latest.memo)h+='<div class="memo">'+esc(latest.memo)+'</div>';
+      }else{
+        g.visits.forEach(function(v){
+          h+='<div class="visit"><div class="vtop"><span>'+esc(v.date||'날짜 없음')+'</span>'+stars(v.rating)+'</div>'+
+            (v.memo?'<div class="memo">'+esc(v.memo)+'</div>':'')+
+            '<div class="vbtn"><button data-edit="'+v.id+'">수정</button><button data-del="'+v.id+'">삭제</button></div></div>';
+        });
+      }
+      if(n===1)h+='<div class="acts"><button class="mini" data-edit="'+latest.id+'">수정</button><button class="mini" data-del="'+latest.id+'">삭제</button></div>';
+      h+='</div>';
     }
-    h+='<div class="btns"><a class="btn map" target="_blank" rel="noopener" href="'+mapUrl(g)+'">🗺 네이버지도</a>'+
-      '<button class="btn again" data-again="'+esc(g.key)+'">＋ 또 방문</button>'+
-      (n>1?'<button class="btn" data-tog="'+esc(g.key)+'">'+(isOpen?'접기':'기록')+'</button>':'')+'</div></div>';
-    return h;
+    return h+'</div>';
   }
 
   function render(){
@@ -303,8 +334,17 @@ button,input,select,textarea{font-family:inherit}
     persist();closeForm();render();
   };
   $('list').onclick=function(e){
-    var ag=e.target.getAttribute('data-again'),tg=e.target.getAttribute('data-tog');
-    if(tg){open[tg]=!open[tg];render();return}
+    if(e.target.closest('a'))return;
+    var agb=e.target.closest('[data-again]');
+    if(agb){
+      var gk=agb.getAttribute('data-again');
+      var gg=groupItems().filter(function(x){return x.key===gk})[0];
+      if(gg)openForm(null,{name:gg.name,region:gg.region});
+      return;
+    }
+    var tgEl=e.target.closest('[data-tog]');
+    if(tgEl){var tg=tgEl.getAttribute('data-tog');open[tg]=!open[tg];render();return}
+    var ag=e.target.getAttribute('data-again');
     if(ag){
       var g=groupItems().filter(function(x){return x.key===ag})[0];
       if(g)openForm(null,{name:g.name,region:g.region});
